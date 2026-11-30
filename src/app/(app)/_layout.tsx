@@ -18,6 +18,7 @@ export default function AppLayout() {
       <Stack.Screen name="merchant-new" options={{ title: 'Registra l’attività', presentation: 'modal' }} />
       <Stack.Screen name="customer" options={{ title: 'Consumatore', presentation: 'modal' }} />
       <Stack.Screen name="staff" options={{ title: 'Collaboratori' }} />
+      <Stack.Screen name="benvenuto" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
     </Stack>
   );
 }

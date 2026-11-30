@@ -18,6 +18,7 @@ export default function Rewards() {
   const [title, setTitle] = useState('');
   const [cost, setCost] = useState('');
   const [perVisit, setPerVisit] = useState(String(membership?.merchants.points_per_visit ?? 10));
+  const [welcome, setWelcome] = useState(String(membership?.merchants.welcome_points ?? 0));
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -33,7 +34,8 @@ export default function Rewards() {
     useCallback(() => {
       load();
       setPerVisit(String(membership?.merchants.points_per_visit ?? 10));
-    }, [load, membership?.merchants.points_per_visit]),
+      setWelcome(String(membership?.merchants.welcome_points ?? 0));
+    }, [load, membership?.merchants.points_per_visit, membership?.merchants.welcome_points]),
   );
 
   async function addReward() {
@@ -75,6 +77,20 @@ export default function Rewards() {
     }
   }
 
+  async function saveWelcome() {
+    const n = parseInt(welcome || '0', 10);
+    if (!Number.isFinite(n) || n < 0 || n > 1000) {
+      setError('I punti di benvenuto vanno da 0 a 1000.');
+      return;
+    }
+    const { error: e } = await supabase.from('merchants').update({ welcome_points: n }).eq('id', merchantId);
+    if (e) setError(friendlyError(e));
+    else {
+      setSaved(n > 0 ? `Ogni nuovo consumatore riceverà ${n} punti alla prima visita.` : 'Punti di benvenuto disattivati.');
+      refresh();
+    }
+  }
+
   return (
     <Screen>
       <Title sub={membership?.merchants.name}>Premi</Title>
@@ -90,6 +106,21 @@ export default function Rewards() {
             </View>
             <View style={{ flex: 1 }}>
               <Button title="Salva" variant="secondary" onPress={savePerVisit} />
+            </View>
+          </View>
+        </Card>
+      ) : null}
+
+      {isOwner ? (
+        <Card>
+          <Label>Punti di benvenuto</Label>
+          <Body muted style={type.small}>Regalati una sola volta, alla prima visita di ogni nuovo consumatore. 0 = nessun bonus.</Body>
+          <View style={{ flexDirection: 'row', gap: space.md, alignItems: 'flex-end' }}>
+            <View style={{ flex: 1 }}>
+              <Field label="Punti" value={welcome} onChangeText={(t) => setWelcome(t.replace(/\D/g, ''))} keyboardType="number-pad" maxLength={4} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Button title="Salva" variant="secondary" onPress={saveWelcome} />
             </View>
           </View>
         </Card>

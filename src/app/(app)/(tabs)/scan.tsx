@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { QR_PREFIX } from '@/lib/config';
 import { useActiveMerchant } from '@/lib/session';
-import { Body, Button, Notice, Screen, Title } from '@/ui/components';
+import { Body, Button, Field, Notice, Screen, Title } from '@/ui/components';
 import { radius, readable, space, type, usePalette } from '@/ui/theme';
 
 export default function Scan() {
@@ -15,6 +15,7 @@ export default function Scan() {
   const [permission, requestPermission] = useCameraPermissions();
   const [focused, setFocused] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
+  const [manual, setManual] = useState('');
   const locked = useRef(false);
 
   useFocusEffect(
@@ -22,6 +23,7 @@ export default function Scan() {
       setFocused(true);
       locked.current = false;
       setHint(null);
+      setManual('');
       return () => setFocused(false);
     }, []),
   );
@@ -37,6 +39,32 @@ export default function Scan() {
     router.push({ pathname: '/customer', params: { token: result.data } });
   }
 
+  function openManual() {
+    const digits = manual.replace(/\D/g, '');
+    if (digits.length !== 6) {
+      setHint('Il codice ha 6 cifre: lo trova il consumatore sotto il suo QR.');
+      return;
+    }
+    setHint(null);
+    router.push({ pathname: '/customer', params: { token: digits } });
+  }
+
+  const manualEntry = (
+    <View style={{ gap: space.sm }}>
+      <Field
+        label="Oppure digita il codice di 6 cifre"
+        value={manual}
+        onChangeText={(t) => setManual(t.replace(/\D/g, '').slice(0, 6))}
+        keyboardType="number-pad"
+        maxLength={6}
+        placeholder="123456"
+        returnKeyType="go"
+        onSubmitEditing={openManual}
+      />
+      <Button title="Apri con il codice" variant="secondary" onPress={openManual} disabled={manual.length !== 6} />
+    </View>
+  );
+
   if (!permission) return <Screen><Title>Scansiona</Title></Screen>;
 
   if (!permission.granted) {
@@ -49,6 +77,8 @@ export default function Scan() {
         ) : (
           <Notice tone="error">Accesso alla fotocamera negato. Attivalo dalle Impostazioni del telefono per PointEarner.</Notice>
         )}
+        {manualEntry}
+        {hint ? <Notice tone="error">{hint}</Notice> : null}
       </Screen>
     );
   }
@@ -71,7 +101,10 @@ export default function Scan() {
         ) : null}
         <View pointerEvents="none" style={[styles.frame, { borderColor: c.accent }]} />
       </View>
-      <View style={{ padding: space.lg }}>{hint ? <Notice tone="error">{hint}</Notice> : null}</View>
+      <View style={{ padding: space.lg, gap: space.md }}>
+        {hint ? <Notice tone="error">{hint}</Notice> : null}
+        {manualEntry}
+      </View>
       </View>
     </SafeAreaView>
   );

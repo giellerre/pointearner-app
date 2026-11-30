@@ -15,6 +15,7 @@ export default function MyQr() {
   const { width } = useWindowDimensions();
   const { displayName } = useSession();
   const [token, setToken] = useState<string | null>(null);
+  const [code, setCode] = useState<string | null>(null);
   const [expiresAt, setExpiresAt] = useState<number>(0);
   const [now, setNow] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -27,10 +28,11 @@ export default function MyQr() {
       setError(friendlyError(e));
       return;
     }
-    const row = (data as { token: string; expires_at: string }[])[0];
+    const row = (data as { token: string; expires_at: string; short_code: string | null }[])[0];
     const exp = new Date(row.expires_at).getTime();
     expiresRef.current = exp;
     setToken(row.token);
+    setCode(row.short_code ?? null);
     setExpiresAt(exp);
     setNow(Date.now());
     setError(null);
@@ -96,13 +98,22 @@ export default function MyQr() {
       </View>
       <View style={{ alignItems: 'center', gap: space.xs }}>
         {displayName ? <Text style={[type.h2, { color: c.ink }]}>{displayName}</Text> : null}
+        {code ? (
+          <Text
+            selectable
+            accessibilityLabel={`Codice di riserva ${code.split('').join(' ')}`}
+            style={[type.title, { color: c.ink, letterSpacing: 6, fontVariant: ['tabular-nums'] }]}
+          >
+            {`${code.slice(0, 3)} ${code.slice(3)}`}
+          </Text>
+        ) : null}
         <Body muted style={type.small}>
           {token ? `Si rinnova da solo · valido ancora ${seconds} s` : 'Generazione del codice…'}
         </Body>
       </View>
       <Button title="Rinnova ora" variant="secondary" onPress={issue} />
       <Body muted style={type.small}>
-        Il codice cambia ogni due minuti, così una foto del QR non basta a usare i tuoi punti.
+        Se la fotocamera non legge il QR, detta il codice di 6 cifre: vale gli stessi due minuti. Il codice cambia ogni due minuti, così una foto non basta a usare i tuoi punti.
       </Body>
     </Screen>
   );

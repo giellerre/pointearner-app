@@ -8,6 +8,7 @@ export type Merchant = {
   category: Category;
   address: string | null;
   points_per_visit: number;
+  welcome_points: number;
   subscription_status: 'TRIAL' | 'ACTIVE' | 'PAST_DUE' | 'CANCELED';
   trial_ends_at: string;
   pilot: boolean;
@@ -58,6 +59,8 @@ export type CustomerLookup = {
   display_name: string;
   balance: number;
   visits: number;
+  first_visit: boolean;
+  welcome_points: number;
   can_operate: boolean;
 };
 

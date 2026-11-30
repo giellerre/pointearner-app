@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '@/lib/supabase';
 import { friendlyError } from '@/lib/errors';
+import { inviteFriend, isOnboarded } from '@/lib/onboarding';
 import type { Card as CardT } from '@/lib/types';
 import { Body, Button, Card, Empty, Label, Notice, PointsBadge, Title } from '@/ui/components';
 import { space, type, usePalette, readable } from '@/ui/theme';
@@ -28,6 +29,11 @@ export default function Cards() {
       load();
     }, [load]),
   );
+
+  // Schede di benvenuto: solo al primo avvio
+  useEffect(() => {
+    if (!isOnboarded()) router.push('/benvenuto');
+  }, []);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }} edges={['top']}>
@@ -70,6 +76,13 @@ export default function Cards() {
             </Card>
           );
         })}
+        {cards ? (
+          <Card>
+            <Body>Invita un amico</Body>
+            <Body muted style={type.small}>Mandagli il link: l’app è gratis e funziona negli stessi locali.</Body>
+            <Button title="Invita un amico" variant="secondary" onPress={inviteFriend} />
+          </Card>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );

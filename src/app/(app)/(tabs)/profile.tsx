@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { friendlyError } from '@/lib/errors';
 import { PRIVACY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/lib/config';
 import { useSession } from '@/lib/session';
+import { inviteFriend } from '@/lib/onboarding';
 import { Body, Button, Card, Field, Label, Notice, Screen, Title } from '@/ui/components';
 import { radius, space, type, usePalette } from '@/ui/theme';
 
@@ -104,6 +105,8 @@ export default function Profile() {
             <Text selectable style={[type.body, { color: c.ink }]}>{SUPPORT_EMAIL}</Text>
           </Card>
         ) : null}
+        <Button title="Invita un amico" variant="secondary" onPress={inviteFriend} />
+        <Button title="Rivedi come funziona" variant="secondary" onPress={() => router.push('/benvenuto')} />
         <Button title="Esci" variant="secondary" onPress={() => supabase.auth.signOut()} />
       </View>
 

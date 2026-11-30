@@ -10,3 +10,7 @@ export const OWNER =
   'Immobiliare Triade S.r.l., Via Tunisi 22, 72100 Brindisi (BR), P.IVA 01613890746';
 export const OWNER_NAME = 'Immobiliare Triade S.r.l.';
 export const CONTACT_EMAIL = 'info@pointearner.it';
+
+export const APP_STORE_URL = 'https://apps.apple.com/it/app/id6825255427';
+export const SITE_URL = 'https://www.pointearner.it';
+export const ONBOARDING_KEY = 'pe.onboarded.v1';

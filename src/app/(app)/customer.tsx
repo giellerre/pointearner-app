@@ -50,9 +50,10 @@ export default function Customer() {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
       return;
     }
-    const res = data as { points: number; balance: number };
-    setInfo((prev) => (prev ? { ...prev, balance: res.balance, visits: prev.visits + 1 } : prev));
-    setDone(`+${res.points} punti assegnati. Nuovo saldo: ${res.balance}.`);
+    const res = data as { points: number; welcome?: number; balance: number };
+    setInfo((prev) => (prev ? { ...prev, balance: res.balance, visits: prev.visits + 1, first_visit: false } : prev));
+    const bonus = res.welcome ? ` + ${res.welcome} di benvenuto` : '';
+    setDone(`+${res.points} punti assegnati${bonus}. Nuovo saldo: ${res.balance}.`);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
   }
 
@@ -87,6 +88,10 @@ export default function Customer() {
               <Body muted>punti · {info.visits} {info.visits === 1 ? 'visita' : 'visite'}</Body>
             </View>
           </Card>
+
+          {info.can_operate && info.first_visit && info.welcome_points > 0 ? (
+            <Notice tone="info">Prima visita: oltre ai punti riceverà {info.welcome_points} punti di benvenuto.</Notice>
+          ) : null}
 
           {!info.can_operate ? (
             <Notice tone="error">Il periodo di prova è finito: puoi far riscattare premi ma non assegnare nuovi punti.</Notice>

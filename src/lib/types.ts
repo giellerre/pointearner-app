@@ -7,6 +7,8 @@ export type Merchant = {
   name: string;
   category: Category;
   address: string | null;
+  lat: number | null;
+  lng: number | null;
   points_per_visit: number;
   welcome_points: number;
   subscription_status: 'TRIAL' | 'ACTIVE' | 'PAST_DUE' | 'CANCELED';

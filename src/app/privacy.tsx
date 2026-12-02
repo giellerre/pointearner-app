@@ -7,7 +7,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Informativa privacy"
-      updated="19 novembre 2026"
+      updated="2 dicembre 2026"
       intro="Questa informativa spiega quali dati personali tratta PointEarner, chi ne è responsabile, perché e per quanto tempo, ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). PointEarner è uno strumento che gli esercenti usano per gestire il proprio programma fedeltà: per questo i ruoli sono due, descritti qui sotto."
       sections={[
         {
@@ -28,10 +28,10 @@ export default function Privacy() {
             'Nome che scegli di mostrare agli esercenti, facoltativo.',
             'Per ogni esercente presso cui usi la tessera: visite registrate, punti assegnati, premi riscattati, con data e ora, e il collaboratore che ha registrato il movimento.',
             'Codici QR temporanei, validi due minuti e poi cancellati.',
-            "Per chi registra un’attività: nome, categoria e indirizzo dell’attività, email dei collaboratori aggiunti.",
+            "Per chi registra un’attività: nome, categoria e indirizzo dell’attività con le relative coordinate, email dei collaboratori aggiunti. Nome, categoria e indirizzo delle attività attive compaiono nella mappa dei locali dell'app.",
           ],
           paragraphs: [
-            'Non trattiamo posizione, contatti o audio. La fotocamera serve solo a leggere i codici QR in cassa e non salva immagini. Non usiamo strumenti di pubblicità, profilazione o tracciamento, né analisi statistiche di terzi.',
+            'La posizione del tuo telefono, se la autorizzi, serve solo a mostrarti i locali più vicini nella mappa: resta sul dispositivo e non la riceviamo né la salviamo. Non trattiamo contatti o audio. La fotocamera serve solo a leggere i codici QR in cassa e non salva immagini. Non usiamo strumenti di pubblicità, profilazione o tracciamento, né analisi statistiche di terzi.',
             "Nell'app e nella versione web usiamo solo la memoria locale del dispositivo per tenerti collegato. È uno strumento tecnico necessario al servizio: non usiamo cookie di profilazione né cookie di terzi.",
           ],
         },

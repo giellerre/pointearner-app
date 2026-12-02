@@ -4,7 +4,8 @@ import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { supabase } from '@/lib/supabase';
 import { friendlyError } from '@/lib/errors';
 import type { HistoryRow, Merchant, Reward } from '@/lib/types';
-import { Body, Card, Label, Notice, PointsBadge, Screen, formatDate } from '@/ui/components';
+import { openInGoogleMaps } from '@/lib/geo';
+import { Body, Button, Card, Label, Notice, PointsBadge, Screen, formatDate } from '@/ui/components';
 import { space, type, usePalette } from '@/ui/theme';
 
 const KIND_LABEL = { EARN: 'Visita', REDEEM: 'Premio', REVERSAL: 'Storno' } as const;
@@ -45,6 +46,14 @@ export default function CardDetail() {
         <Text style={[type.number, { color: c.ink }]}>{balance} pt</Text>
         {merchant ? <Body muted style={type.small}>{merchant.points_per_visit} punti a ogni visita · validi solo qui</Body> : null}
       </Card>
+
+      {merchant?.address ? (
+        <Card>
+          <Label>Dove si trova</Label>
+          <Body>{merchant.address}</Body>
+          <Button title="Apri in Google Maps" variant="secondary" onPress={() => openInGoogleMaps(merchant.name, merchant.address)} />
+        </Card>
+      ) : null}
 
       <View style={{ gap: space.sm }}>
         <Label>Premi</Label>

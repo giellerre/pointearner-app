@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '@/lib/supabase';
 import { friendlyError } from '@/lib/errors';
+import { geocode } from '@/lib/geo';
 import { useSession } from '@/lib/session';
 import { CATEGORIES, type Category } from '@/lib/types';
 import { Body, Button, Field, Label, Notice, Screen } from '@/ui/components';
@@ -30,6 +31,8 @@ export default function MerchantNew() {
       setError(friendlyError(e));
       return;
     }
+    const p = address.trim() ? await geocode(address.trim()) : null;
+    if (p) await supabase.from('merchants').update({ lat: p.lat, lng: p.lng }).eq('id', data as string);
     await refresh();
     setActiveMerchant(data as string);
     setMode('merchant');

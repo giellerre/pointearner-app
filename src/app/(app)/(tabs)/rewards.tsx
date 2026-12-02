@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { geocode } from '@/lib/geo';
 import { Switch, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { supabase } from '@/lib/supabase';
@@ -19,6 +20,7 @@ export default function Rewards() {
   const [cost, setCost] = useState('');
   const [perVisit, setPerVisit] = useState(String(membership?.merchants.points_per_visit ?? 10));
   const [welcome, setWelcome] = useState(String(membership?.merchants.welcome_points ?? 0));
+  const [address, setAddress] = useState(membership?.merchants.address ?? '');
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -35,8 +37,34 @@ export default function Rewards() {
       load();
       setPerVisit(String(membership?.merchants.points_per_visit ?? 10));
       setWelcome(String(membership?.merchants.welcome_points ?? 0));
-    }, [load, membership?.merchants.points_per_visit, membership?.merchants.welcome_points]),
+      setAddress(membership?.merchants.address ?? '');
+    }, [load, membership?.merchants.points_per_visit, membership?.merchants.welcome_points, membership?.merchants.address]),
   );
+
+  // Locali già registrati senza coordinate: le ricava una volta dall'indirizzo, per la mappa.
+  useEffect(() => {
+    const m = membership?.merchants;
+    if (!isOwner || !merchantId || !m?.address || m.lat != null) return;
+    geocode(m.address).then((p) => {
+      if (p) supabase.from('merchants').update({ lat: p.lat, lng: p.lng }).eq('id', merchantId).then(() => refresh());
+    });
+  }, [isOwner, merchantId, membership?.merchants, refresh]);
+
+  async function saveAddress() {
+    const a = address.trim();
+    if (a.length < 5) {
+      setError('Scrivi via, numero civico e città.');
+      return;
+    }
+    const p = await geocode(a);
+    const { error: e } = await supabase.from('merchants').update({ address: a, lat: p?.lat ?? null, lng: p?.lng ?? null }).eq('id', merchantId);
+    if (e) setError(friendlyError(e));
+    else {
+      setError(null);
+      setSaved(p ? 'Indirizzo salvato: il locale compare sulla mappa dei consumatori.' : 'Indirizzo salvato, ma non l’abbiamo trovato sulla mappa: controlla via, civico e città.');
+      refresh();
+    }
+  }
 
   async function addReward() {
     const n = parseInt(cost, 10);
@@ -123,6 +151,15 @@ export default function Rewards() {
               <Button title="Salva" variant="secondary" onPress={saveWelcome} />
             </View>
           </View>
+        </Card>
+      ) : null}
+
+      {isOwner ? (
+        <Card>
+          <Label>Indirizzo del locale</Label>
+          <Body muted style={type.small}>Serve per la mappa dei consumatori e per aprire il locale in Google Maps.</Body>
+          <Field label="Via, civico e città" value={address} onChangeText={setAddress} placeholder="Via Roma 1, Milano" maxLength={160} />
+          <Button title="Salva indirizzo" variant="secondary" onPress={saveAddress} />
         </Card>
       ) : null}
 

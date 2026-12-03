@@ -3,7 +3,7 @@
 > Terminologia aggiornata il 23/10/2026 (consumatore/esercente, tono formale): da caricare con la versione 1.0.1.
 
 Nome: PointEarner
-Sottotitolo (max 30): Tessera fedeltà di quartiere
+Sottotitolo (max 30): Se ci torni, ci guadagni
 Categoria primaria: Lifestyle · secondaria: Shopping
 Prezzo: Gratuito · Disponibilità: Italia
 URL privacy: https://pointearner.expo.app/privacy
@@ -11,10 +11,10 @@ URL assistenza: https://pointearner.expo.app/termini
 Copyright: 2026 Immobiliare Triade S.r.l.
 
 ## Testo promozionale (max 170)
-Un unico QR per raccogliere i punti presso gli esercenti di quartiere, senza tessere cartacee né app diverse per ogni attività.
+Un unico QR per raccogliere i punti nei tuoi locali, senza tessere cartacee né app diverse per ogni attività.
 
 ## Descrizione
-PointEarner è la tessera fedeltà digitale degli esercenti di quartiere: bar, pasticcerie, gelaterie, pizzerie.
+PointEarner è la tessera fedeltà digitale dei locali dove torni sempre: bar, pasticcerie, gelaterie, pizzerie.
 
 PER I CONSUMATORI
 • Un solo QR personale per tutti gli esercenti che usano PointEarner
@@ -34,7 +34,7 @@ I punti valgono solo presso l'esercente che li ha assegnati e non hanno valore i
 L'attivazione per gli esercenti avviene tramite contratto con PointEarner; per i consumatori l'app è gratuita.
 
 ## Parole chiave (max 100)
-fedeltà,tessera,punti,premi,bar,esercente,negozio,quartiere,qr,raccolta punti,fidelity card,coupon,sconti
+fedeltà,tessera,punti,premi,bar,esercente,negozio,locali,qr,raccolta punti,fidelity card,coupon,sconti
 
 ## Note per il revisore (App Review Information)
 PointEarner is a loyalty-card tool for local shops in Italy.

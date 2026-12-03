@@ -19,7 +19,7 @@ export function isOnboarded() {
 
 // Invita un amico: messaggio con il link all'App Store
 export async function inviteFriend() {
-  const message = `Uso PointEarner per fare punti nei locali del quartiere: è gratis. Scaricala qui: ${APP_STORE_URL}`;
+  const message = `Uso PointEarner per fare punti nei locali dove torno sempre: è gratis. Scaricala qui: ${APP_STORE_URL}`;
   try {
     await Share.share({ message });
   } catch {

@@ -10,10 +10,10 @@ import { radius, readable, space, type, usePalette } from '@/ui/theme';
 type Step = { icon: keyof typeof Ionicons.glyphMap; title: string; text: string };
 
 const STEPS: Step[] = [
-  { icon: 'cafe-outline', title: 'Benvenuto in PointEarner', text: 'La tessera fedeltà del quartiere, in un solo QR. Gratis, per sempre.' },
-  { icon: 'qr-code-outline', title: 'Mostra il QR in cassa', text: 'Il personale lo scansiona e i punti arrivano subito. Se il QR non si legge, detta il codice di 6 cifre che trovi sotto.' },
-  { icon: 'wallet-outline', title: 'Una tessera per ogni locale', text: 'I punti valgono nel locale dove li guadagni. Le trovi tutte nella scheda Tessere, con quanto manca al premio.' },
-  { icon: 'gift-outline', title: 'Ritira il premio', text: 'Il premio lo decide il locale. Quando hai abbastanza punti, chiedilo in cassa.' },
+  { icon: 'repeat-outline', title: 'Se ci torni, ci guadagni', text: 'PointEarner trasforma ogni visita nei tuoi locali in punti. Gratis, per sempre.' },
+  { icon: 'qr-code-outline', title: 'Paghi e mostri il QR', text: 'Il personale lo scansiona e i punti arrivano subito. Se il QR non si legge, detta il codice di 6 cifre che trovi sotto.' },
+  { icon: 'wallet-outline', title: 'I punti si accumulano', text: 'Ogni locale ha la sua tessera: le trovi tutte nella scheda Tessere, con quanto manca al premio.' },
+  { icon: 'gift-outline', title: 'E ritiri il premio', text: 'Il premio lo decide il locale. Quando hai abbastanza punti, chiedilo in cassa.' },
 ];
 
 export default function Benvenuto() {

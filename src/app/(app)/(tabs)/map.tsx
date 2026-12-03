@@ -116,7 +116,7 @@ export default function MapScreen() {
               <Body muted style={type.small}>{p.address}</Body>
               {points != null ? (
                 <Pressable onPress={() => router.push(`/card/${p.id}`)} accessibilityRole="link" hitSlop={8}>
-                  <Text style={[type.small, { color: c.accent, fontWeight: '600' }]}>La tua tessera: {points} punti</Text>
+                  <Text style={[type.small, { color: c.accent, fontWeight: '600' }]}>La tua carta: {points} punti</Text>
                 </Pressable>
               ) : null}
               <Button title="Apri in Google Maps" variant="secondary" onPress={() => openInGoogleMaps(p.name, p.address)} />

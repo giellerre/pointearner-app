@@ -87,7 +87,7 @@ export default function MyQr() {
 
   return (
     <Screen>
-      <Title sub="Mostralo alla cassa: l’esercente lo scansiona e ti assegna i punti">La tua tessera</Title>
+      <Title sub="Mostralo alla cassa: l’esercente lo scansiona e ti assegna i punti">La tua carta</Title>
       {error ? <Notice tone="error">{error}</Notice> : null}
       <View
         style={{ alignSelf: 'center', backgroundColor: '#FFFFFF', padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: c.line }}

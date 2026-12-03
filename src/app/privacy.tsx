@@ -14,11 +14,11 @@ export default function Privacy() {
           title: 'Chi tratta i tuoi dati',
           bullets: [
             `Account PointEarner. Per l'account (email, nome che scegli, accesso all'app) il titolare del trattamento è ${OWNER}, che gestisce PointEarner. Contatto: ${CONTACT}.`,
-            "Tessera fedeltà di ciascun esercente. Per i dati della tessera presso un esercente (visite, punti, premi) il titolare è l’esercente che gestisce quel programma fedeltà. PointEarner tratta questi dati per conto dell’esercente, come responsabile del trattamento (art. 28 GDPR), sulla base di un accordo scritto con l’esercente.",
+            "Carta fedeltà di ciascun esercente. Per i dati della carta presso un esercente (visite, punti, premi) il titolare è l’esercente che gestisce quel programma fedeltà. PointEarner tratta questi dati per conto dell’esercente, come responsabile del trattamento (art. 28 GDPR), sulla base di un accordo scritto con l’esercente.",
             "Collaboratori di un esercente. Per i dati dei collaboratori che un esercente aggiunge all'app il titolare è l’esercente; PointEarner è responsabile del trattamento.",
           ],
           paragraphs: [
-            "Nome e indirizzo di ogni esercente sono visibili nell'app, sulla tessera di quell’esercente. Puoi esercitare i tuoi diritti sia nei confronti dell’esercente sia scrivendo a PointEarner: inoltriamo noi la richiesta all’esercente quando serve.",
+            "Nome e indirizzo di ogni esercente sono visibili nell'app, sulla carta di quell’esercente. Puoi esercitare i tuoi diritti sia nei confronti dell’esercente sia scrivendo a PointEarner: inoltriamo noi la richiesta all’esercente quando serve.",
           ],
         },
         {
@@ -26,7 +26,7 @@ export default function Privacy() {
           bullets: [
             "Email, per creare l'account e inviarti il codice di accesso.",
             'Nome che scegli di mostrare agli esercenti, facoltativo.',
-            'Per ogni esercente presso cui usi la tessera: visite registrate, punti assegnati, premi riscattati, con data e ora, e il collaboratore che ha registrato il movimento.',
+            'Per ogni esercente presso cui usi la carta: visite registrate, punti assegnati, premi riscattati, con data e ora, e il collaboratore che ha registrato il movimento.',
             'Codici QR temporanei, validi due minuti e poi cancellati.',
             "Per chi registra un’attività: nome, categoria e indirizzo dell’attività con le relative coordinate, email dei collaboratori aggiunti. Nome, categoria e indirizzo delle attività attive compaiono nella mappa dei locali dell'app.",
           ],
@@ -38,12 +38,12 @@ export default function Privacy() {
         {
           title: 'Perché e su quale base',
           bullets: [
-            "Gestire l'account e la tessera di ciascun esercente (punti, premi, storico): esecuzione del contratto, art. 6.1.b GDPR. Non serve il tuo consenso e non lo chiediamo.",
+            "Gestire l'account e la carta di ciascun esercente (punti, premi, storico): esecuzione del contratto, art. 6.1.b GDPR. Non serve il tuo consenso e non lo chiediamo.",
             'Prevenire frodi e abusi sui punti (doppi accrediti, uso del QR di altri): legittimo interesse dell’esercente e di PointEarner, art. 6.1.f GDPR.',
             'Rispondere alle richieste di assistenza: esecuzione del contratto, art. 6.1.b GDPR.',
           ],
           paragraphs: [
-            "Non usiamo i dati della tessera per profilazione o marketing. Se in futuro un esercente volesse inviarti promozioni, ti chiederemo un consenso separato e facoltativo: l'uso della tessera non dipenderà da quel consenso.",
+            "Non usiamo i dati della carta per profilazione o marketing. Se in futuro un esercente volesse inviarti promozioni, ti chiederemo un consenso separato e facoltativo: l'uso della carta non dipenderà da quel consenso.",
           ],
         },
         {
@@ -57,10 +57,10 @@ export default function Privacy() {
         {
           title: 'Per quanto tempo',
           bullets: [
-            'Tessera di un esercente: finché la usi. Se una tessera resta senza movimenti per 24 mesi, la cancelliamo insieme al suo storico e ai punti.',
-            "Account: finché lo tieni. Se non accedi per 24 mesi e non hai tessere attive né attività registrate, cancelliamo l'account.",
-            "Se elimini l'account cancelliamo subito account, tessere, punti e storico.",
-            'Se un esercente smette di usare PointEarner, le tessere di quell’esercente vengono cancellate entro 30 giorni.',
+            'Carta di un esercente: finché la usi. Se una carta resta senza movimenti per 24 mesi, la cancelliamo insieme al suo storico e ai punti.',
+            "Account: finché lo tieni. Se non accedi per 24 mesi e non hai carte attive né attività registrate, cancelliamo l'account.",
+            "Se elimini l'account cancelliamo subito account, carte, punti e storico.",
+            'Se un esercente smette di usare PointEarner, le carte di quell’esercente vengono cancellate entro 30 giorni.',
             'Codici QR: due minuti.',
           ],
         },
@@ -75,7 +75,7 @@ export default function Privacy() {
         {
           title: 'Sicurezza',
           paragraphs: [
-            "Accedi con un codice monouso via email, senza password. I codici QR scadono dopo due minuti e valgono una volta sola. Ogni esercente vede solo le proprie tessere. In caso di violazione dei dati avvisiamo il Garante entro 72 ore e, se il rischio è alto, anche te.",
+            "Accedi con un codice monouso via email, senza password. I codici QR scadono dopo due minuti e valgono una volta sola. Ogni esercente vede solo le proprie carte. In caso di violazione dei dati avvisiamo il Garante entro 72 ore e, se il rischio è alto, anche te.",
           ],
         },
         {

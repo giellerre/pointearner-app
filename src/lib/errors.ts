@@ -1,9 +1,9 @@
 const MESSAGES: Record<string, string> = {
   NON_AUTENTICATO: 'Accedi di nuovo per continuare.',
   NON_AUTORIZZATO: 'Il tuo account non è abilitato a gestire questa attività.',
-  QR_SCADUTO: 'Il QR è scaduto. Chiedi al consumatore di riaprire la tessera.',
+  QR_SCADUTO: 'Il QR è scaduto. Chiedi al consumatore di riaprire la carta.',
   GIA_ASSEGNATO: 'Punti già assegnati a questo consumatore negli ultimi 5 minuti.',
-  AUTOASSEGNAZIONE: 'Non puoi assegnare punti alla tua stessa tessera.',
+  AUTOASSEGNAZIONE: 'Non puoi assegnare punti alla tua stessa carta.',
   ABBONAMENTO_NON_ATTIVO: 'Il periodo di prova è finito. Attiva l’abbonamento per assegnare punti.',
   PUNTI_NON_VALIDI: 'Inserisci un numero di punti tra 1 e 1000.',
   PREMIO_NON_DISPONIBILE: 'Questo premio non è più disponibile.',

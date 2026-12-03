@@ -39,7 +39,7 @@ export default function CardDetail() {
 
   return (
     <Screen edges={['bottom']}>
-      <Stack.Screen options={{ title: merchant?.name ?? 'Tessera' }} />
+      <Stack.Screen options={{ title: merchant?.name ?? 'Carta' }} />
       {error ? <Notice tone="error">{error}</Notice> : null}
       <Card>
         <Label>Saldo</Label>

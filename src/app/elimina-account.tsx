@@ -31,7 +31,7 @@ export default function EliminaAccount() {
           bullets: [
             'Account ed email di accesso.',
             'Nome visibile agli esercenti.',
-            'Tutte le tessere, i punti e lo storico delle visite presso ogni esercente.',
+            'Tutte le carte, i punti e lo storico delle visite presso ogni esercente.',
             'Se sei l’unico titolare di un’attività, anche l’attività con i relativi premi e collaboratori.',
           ],
           paragraphs: ['Non conserviamo copie dopo la cancellazione. I punti non sono recuperabili.'],

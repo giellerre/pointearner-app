@@ -13,7 +13,7 @@ export default function Termini() {
         {
           title: 'Il servizio',
           paragraphs: [
-            'PointEarner ti permette di avere la tessera fedeltà degli esercenti che lo usano e di accumulare punti mostrando alla cassa un codice QR personale. Per te il servizio è gratuito.',
+            'PointEarner ti permette di avere la carta fedeltà degli esercenti che lo usano e di accumulare punti mostrando alla cassa un codice QR personale. Per te il servizio è gratuito.',
           ],
         },
         {
@@ -27,7 +27,7 @@ export default function Termini() {
           paragraphs: [
             'I punti valgono solo presso l’esercente che li ha assegnati. Non hanno valore in denaro, non si convertono in contanti e non si trasferiscono ad altri utenti o esercenti.',
             'Punti per visita, premi e loro disponibilità li decide ciascun esercente, che ne risponde. L’esercente è il promotore del proprio programma fedeltà.',
-            "I punti si perdono se elimini l'account, se la tessera resta senza movimenti per 24 mesi, o se l’esercente smette di usare PointEarner. Nell'ultimo caso cerchiamo di avvisarti nell'app prima della chiusura.",
+            "I punti si perdono se elimini l'account, se la carta resta senza movimenti per 24 mesi, o se l’esercente smette di usare PointEarner. Nell'ultimo caso cerchiamo di avvisarti nell'app prima della chiusura.",
           ],
         },
         {

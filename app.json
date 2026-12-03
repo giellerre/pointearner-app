@@ -50,7 +50,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "PointEarner usa la fotocamera solo per leggere il QR della tessera del consumatore alla cassa.",
+          "cameraPermission": "PointEarner usa la fotocamera solo per leggere il QR della carta fedeltà del cliente alla cassa.",
           "microphonePermission": false,
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true

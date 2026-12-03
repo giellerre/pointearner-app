@@ -24,9 +24,9 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Protected guard={!merchant}>
-        <Tabs.Screen name="index" options={{ title: 'Tessere', tabBarIcon: icon('wallet-outline') }} />
+        <Tabs.Screen name="index" options={{ title: 'Carte', tabBarIcon: icon('wallet-outline') }} />
         <Tabs.Screen name="map" options={{ title: 'Locali', tabBarIcon: icon('map-outline') }} />
-        <Tabs.Screen name="qr"options={{ title: 'Il mio QR', tabBarIcon: icon('qr-code-outline') }} />
+        <Tabs.Screen name="qr" options={{ title: 'Il mio QR', tabBarIcon: icon('qr-code-outline') }} />
       </Tabs.Protected>
       <Tabs.Protected guard={merchant}>
         <Tabs.Screen name="scan" options={{ title: 'Scansiona', tabBarIcon: icon('scan-outline') }} />

@@ -11,10 +11,10 @@ URL assistenza: https://pointearner.expo.app/termini
 Copyright: 2026 Immobiliare Triade S.r.l.
 
 ## Testo promozionale (max 170)
-Un unico QR per raccogliere i punti nei tuoi locali, senza tessere cartacee né app diverse per ogni attività.
+Un unico QR per raccogliere i punti nei tuoi locali, senza carte fedeltà cartacee né app diverse per ogni attività.
 
 ## Descrizione
-PointEarner è la tessera fedeltà digitale dei locali dove torni sempre: bar, pasticcerie, gelaterie, pizzerie.
+PointEarner è la carta fedeltà digitale dei locali dove torni sempre: bar, pasticcerie, gelaterie, pizzerie.
 
 PER I CONSUMATORI
 • Un solo QR personale per tutti gli esercenti che usano PointEarner
@@ -34,7 +34,7 @@ I punti valgono solo presso l'esercente che li ha assegnati e non hanno valore i
 L'attivazione per gli esercenti avviene tramite contratto con PointEarner; per i consumatori l'app è gratuita.
 
 ## Parole chiave (max 100)
-fedeltà,tessera,punti,premi,bar,esercente,negozio,locali,qr,raccolta punti,fidelity card,coupon,sconti
+fedeltà,carta fedeltà,tessera,punti,premi,bar,esercente,negozio,locali,qr,raccolta punti,fidelity card,coupon,sconti
 
 ## Note per il revisore (App Review Information)
 PointEarner is a loyalty-card tool for local shops in Italy.
@@ -47,7 +47,7 @@ Customer account: [EMAIL CLIENTE] / [PASSWORD]
 Merchant account: [EMAIL NEGOZIO] / [PASSWORD]
 
 How to test:
-1. Customer account: "Tessere" shows loyalty cards with points; "Il mio QR" shows the personal QR, refreshed every 2 minutes.
+1. Customer account: "Carte" shows loyalty cards with points; "Il mio QR" shows the personal QR, refreshed every 2 minutes.
 2. Merchant account: Profile → switch to "Modalità esercente". "Scansiona" opens the camera to read a customer QR; "Premi" manages rewards; "Attività" shows weekly stats.
 3. To test the full flow you need two devices: show the customer QR on one and scan it with the merchant account on the other. If only one device is available, the customer QR is also visible at https://pointearner.expo.app after signing in with the customer account.
 

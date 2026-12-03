@@ -113,7 +113,7 @@ export default function Profile() {
       <Card>
         <Label>Elimina account</Label>
         <Body muted style={type.small}>
-          Cancella il tuo account, le tue tessere e i tuoi punti in modo definitivo. Se sei l’unico titolare di un’attività, anche l’attività viene chiusa.
+          Cancella il tuo account, le tue carte e i tuoi punti in modo definitivo. Se sei l’unico titolare di un’attività, anche l’attività viene chiusa.
         </Body>
         {confirmDelete ? (
           <View style={{ gap: space.sm }}>
